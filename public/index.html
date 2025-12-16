@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <header class="main-header">
+            <div class="logo">My Dashboard</div>
+            <nav class="top-nav">
+
+            </nav>
+        </header>
+
+        <div class="main-layout">
+            <aside class="left-sidebar">
+                <nav class="side-menu">
+                    <a href="#" class="menu-item active" data-section="dashboard">Dashboard</a>
+                    <a href="#" class="menu-item" data-section="employees">Employee Details</a>
+                </nav>
+            </aside>
+
+            <main class="center-content">
+                <div id="dashboard-section" class="content-section active">
+                    <div class="dashboard-header">
+                        <button id="calendar-toggle" class="toggle-btn">📅 Calendar</button>
+                    </div>
+                    <div class="dashboard-layout">
+                        <!-- Top Row -->
+                        <div class="dashboard-card large-card">
+                            <h3>One</h3>
+                        </div>
+                        
+                        <div class="dashboard-card tasks-card">
+                            <h3>Pending Tasks</h3>
+                            <table class="tasks-table">
+                                <thead>
+                                    <tr>
+                                        <th>S.no</th>
+                                        <th>Description</th>
+                                        <th>Assigned</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1.</td>
+                                        <td>Python re-exam paper & answer key</td>
+                                        <td>10-12-25</td>
+                                        <td>11-12-25</td>
+                                        <td>YTS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2.</td>
+                                        <td>Python Syllabus(2)</td>
+                                        <td>09-12-25</td>
+                                        <td>10-12-25</td>
+                                        <td>YTS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3.</td>
+                                        <td>DSA Notes</td>
+                                        <td>20-11-25</td>
+                                        <td>15-12-25</td>
+                                        <td>40%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Bottom Row -->
+                        <div class="dashboard-card">
+                            <h3>Analysis-graph</h3>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3>Ready to launch</h3>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3>On leave</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="employees-section" class="content-section">
+                    <h2>Employee Details</h2>
+                    <div class="table-container">
+                        <table id="employees-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Location</th>
+                                    <th>Phone</th>
+                                    <th>Blood Group</th>
+                                    <th>Joined</th>
+                                    <th>Degree</th>
+                                    <th>CGPA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Employee data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="right-panel">
+                <!-- Calendar -->
+                <div class="widget-container calendar-widget">
+                    <div class="calendar-header">
+                        <button id="prev-month" class="nav-btn">&lt;</button>
+                        <h3 id="month-year">January 2024</h3>
+                        <button id="next-month" class="nav-btn">&gt;</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="day-name">Sun</div>
+                        <div class="day-name">Mon</div>
+                        <div class="day-name">Tue</div>
+                        <div class="day-name">Wed</div>
+                        <div class="day-name">Thu</div>
+                        <div class="day-name">Fri</div>
+                        <div class="day-name">Sat</div>
+                        <!-- Days will be injected here by JS -->
+                        <div id="calendar-days" class="calendar-days"></div>
+                    </div>
+                </div>
+
+                <!-- Time Widget -->
+                <div class="widget-container clock-widget">
+                    <h2 id="time-display">00:00</h2>
+                    <p id="date-display">Monday, January 1</p>
+                </div>
+
+                <!-- Notes -->
+                <div class="widget-container notes-widget" id="notes-widget">
+                    <div class="notes-header" id="notes-header">
+                        <h3>Notes for <span id="selected-date-display">Today</span></h3>
+                    </div>
+                    <div class="notes-content">
+                        <textarea id="note-area" placeholder="Type your notes here..."></textarea>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 My Dashboard App. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

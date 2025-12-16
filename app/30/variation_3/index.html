@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <header class="main-header">
+            <div class="logo">DASH//v3.0</div>
+            <nav class="top-nav">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Network</a>
+                <a href="#">System</a>
+                <a href="#">Logs</a>
+            </nav>
+        </header>
+
+        <div class="main-layout">
+            <!-- No Sidebar -->
+
+            <main class="center-content">
+                <div class="welcome-section">
+                    <p>Home</p>
+                </div>
+            </main>
+
+            <aside class="right-panel">
+                <!-- Clock Widget (No Pomodoro) -->
+                <div class="widget-container clock-widget">
+                    <h2 id="time-display">00:00</h2>
+                    <p id="date-display">Monday, January 1</p>
+                </div>
+
+                <!-- Calendar -->
+                <div class="widget-container calendar-widget">
+                    <div class="calendar-header">
+                        <button id="prev-month" class="nav-btn">&lt;</button>
+                        <h3 id="month-year">January 2024</h3>
+                        <button id="next-month" class="nav-btn">&gt;</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="day-name">Sun</div>
+                        <div class="day-name">Mon</div>
+                        <div class="day-name">Tue</div>
+                        <div class="day-name">Wed</div>
+                        <div class="day-name">Thu</div>
+                        <div class="day-name">Fri</div>
+                        <div class="day-name">Sat</div>
+                        <div id="calendar-days" class="calendar-days"></div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="widget-container notes-widget" id="notes-widget">
+                    <div class="notes-header" id="notes-header">
+                        <h3>> Notes_Log: <span id="selected-date-display">Today</span></h3>
+                    </div>
+                    <div class="notes-content">
+                        <textarea id="note-area" placeholder="> Enter log entry..."></textarea>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="main-footer">
+            <p>System Status: Normal | Secure Connection</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
