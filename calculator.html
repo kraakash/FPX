@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .todo-item {
+        margin: 10px 0;
+        padding: 10px;
+        background: #ffa77b;
+    }
+
+    .completed {
+        text-decoration: line-through;
+        background: #b8feb8;
+    }
+</style>
+
+<body>
+
+    <h1>To Do List</h1>
+    <input type="text" name="" id="task-input" placeholder="Enter the task....">
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList">
+
+    </ul>
+
+
+    <script>
+        let taskList = document.getElementById("taskList");//adding list item
+        let taskInput  = document.getElementById("task-input");//collect the input
+        let addBtn = document.getElementById("addBtn");
+        //function to add a task
+        function addTask() {
+            let taskText = taskInput.value;//extracting the input
+
+            if (taskText === "") {
+                alert("Please enter a task")
+                return;
+            }
+            let li = document.createElement("li");
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.addEventListener("change", function () {
+                if (this.checked) {
+                    li.classList.add("completed")
+                } else {
+                    li.classList.remove("completed")
+                }
+            });
+
+            let span = document.createElement("span");
+            span.innerText = taskText
+            span.style.margin = "0 10px"
+
+            let delBtn = document.createElement("button");
+            delBtn.innerText = "Delete"
+
+            delBtn.onclick = function () {
+                taskList.removeChild(li);
+            };
+
+            li.appendChild(checkbox)
+            li.appendChild(span)
+
+            li.appendChild(delBtn)
+
+            taskList.appendChild(li);
+            taskInput.value ="";
+
+        }
+        addBtn.addEventListener("click" ,addTask)
+
+        taskInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+
+
+
+
+    </script>
+</body>
+
+</html>
